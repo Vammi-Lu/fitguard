@@ -4,7 +4,7 @@
 .main {
   flex: 1;
   width: 100%;
-  padding-inline: 5rem;
+  padding-inline: 8rem;
   padding-block: 2.5rem 5rem;
 
   background-color: $accent-1;

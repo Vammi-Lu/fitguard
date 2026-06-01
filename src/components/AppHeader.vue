@@ -1,10 +1,45 @@
 <script setup lang="ts">
+import { computed, onMounted, ref } from 'vue';
+
 import { pages, topLevelPages, activePageName, switchPage } from '@/shared/pages';
+import { getCurrentUser, currentUser, initAuth } from '@/features/auth';
 import { baseUrl } from '@/constants';
+import type { PageName } from '@/shared/pages';
+
+import type { User } from '@/entities/user';
 
 import Favicon from '@icon/favicon.svg?component';
-</script>
 
+onMounted(async () => {
+  await initAuth();
+});
+
+const visiblePages = computed(() => {
+  const result: [PageName, (typeof pages)[PageName]][] = [];
+
+  for (const key in topLevelPages) {
+    const page = topLevelPages[key as PageName];
+
+    if (key === 'profile' && !currentUser.value) continue;
+    if (key === 'login' && currentUser.value) continue;
+
+    result.push([key as PageName, page]);
+  }
+
+  return result;
+});
+
+const getPageLabel = (key: string) => {
+  if (
+    key === 'profile' &&
+    currentUser.value?.displayName?.trim()
+  ) {
+    return currentUser.value.displayName;
+  }
+
+  return pages[key as keyof typeof pages].label;
+};
+</script>
 <style lang="scss" src="./AppHeader.scss" />
 
 <template>
@@ -20,7 +55,7 @@ import Favicon from '@icon/favicon.svg?component';
         <li
           class="header-nav__item"
           :class="{ 'header-nav__item--active': activePageName === key }"
-          v-for="(page, key) in topLevelPages"
+          v-for="[key, page] in visiblePages"
           :key="key"
         >
           <template v-if="page.view">
@@ -29,7 +64,7 @@ import Favicon from '@icon/favicon.svg?component';
               :href="`${baseUrl}/#${page.path}`"
               @click.prevent="switchPage(key)"
             >
-              {{ page.label }}
+              {{ getPageLabel(key) }}
             </a>
           </template>
           <template v-else>

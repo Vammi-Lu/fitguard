@@ -6,6 +6,7 @@ interface Page {
   view?: Component;
   viewProps?: {
     articleData?: () => Promise<{ default: DefineComponent; frontmatter: Record<string, unknown> }>;
+    componentData?: () => Promise<{ default: Component }>;
   };
   children?: PageName[];
   parent?: PageName;
@@ -59,7 +60,18 @@ const pagesBase = {
   profile: {
     path: '/profile',
     label: 'Профиль',
-    view: defineAsyncComponent(() => import('@/views/HomeView.vue')),
+    view: defineAsyncComponent(() => import('@/views/ContentView.vue')),
+    viewProps: {
+      componentData: () => import('@/components/Profile.vue'),
+    },
+  },
+  login: {
+    path: '/login',
+    label: 'Вход',
+    view: defineAsyncComponent(() => import('@/views/ContentView.vue')),
+    viewProps: {
+      componentData: () => import('@/components/LoginForm.vue'),
+    },
   },
 } satisfies Record<string, Omit<Page, 'children' | 'parent'>>;
 
@@ -95,3 +107,4 @@ export const switchPage = (pageName: PageName) => {
   activePageName.value = pageName;
   window.location.hash = `#${pages[pageName].path}`;
 };
+
