@@ -67,14 +67,14 @@ a {
 
 table {
   border: 1px solid $surface-0;
-  border-spacing: 0.5rem;
+  border-spacing: 0;
   border-radius: 15px;
   overflow: hidden;
 }
 
 th,
 td {
-  padding: 0.5rem;
+  padding: 1rem;
   text-align: left;
   vertical-align: top;
 }
@@ -89,14 +89,44 @@ pre {
   display: flex;
   flex-direction: row;
   justify-content: center;
-  align-items: flex-start;
-  gap: 2rem;
+  align-items: stretch;
+  gap: 6rem;
 
   & > section:first-child {
     flex-shrink: 0;
     width: 40rem;
   }
   & > section:last-child {
+    flex: 1;
     width: 100%;
   }
+}
+
+.common-content {
+  max-width: 40rem;
+}
+
+.table-header-decorated > tr:first-child > th  {
+  background-color: $surface-0;
+  color: $text-primary;
+
+  & > span {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem;
+
+
+    & p {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+  }
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
 }

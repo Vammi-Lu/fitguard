@@ -2,7 +2,7 @@
 import { pages, topLevelPages, activePageName, switchPage } from '@/shared/pages';
 import { baseUrl } from '@/constants';
 
-import Favicon from '@/assets/icons/favicon.svg?component';
+import Favicon from '@icon/favicon.svg?component';
 </script>
 
 <style lang="scss" src="./AppHeader.scss" />

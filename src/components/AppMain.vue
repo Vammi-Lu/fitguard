@@ -1,6 +1,19 @@
 <script setup lang="ts"></script>
 
-<style lang="scss" src="./AppMain.scss" />
+<style lang="scss">
+.main {
+  flex: 1;
+  width: 100%;
+  padding-inline: 5rem;
+  padding-block: 2.5rem 5rem;
+
+  background-color: $accent-1;
+  border-radius: 0.75rem 0.75rem 0 0;
+
+  color: $text-secondary;
+  font-size: 1.2rem;
+}
+</style>
 
 <template>
   <main class="main">

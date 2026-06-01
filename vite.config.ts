@@ -63,6 +63,7 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
+        '@icon': fileURLToPath(new URL('./src/assets/icons', import.meta.url)),
       },
     },
 

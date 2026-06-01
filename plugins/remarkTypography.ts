@@ -1,40 +1,99 @@
 import { visit } from 'unist-util-visit';
 import { typographyRules } from './typographyRules';
-import type { Root, Text, Parent } from 'mdast';
+import type { Root, Text, Parent, Node } from 'mdast';
+import type { FunctionRule, RegExpTransformRule, RegExpReplaceRule } from './typographyRules';
 
-export function remarkTypography() {
-  return (tree: Root) => {
-    const locale = 'ru';
+const NODE_MARKER = '\uE000\uEDFD\uF43E';
+const PROTECTION_MARKER = '\uE001\uEDF1\uF111';
 
-    if (!locale) return;
-    const rules = typographyRules[locale];
-    if (!rules || rules.length === 0) return;
+const PROTECTED_PATTERNS = [
+	/[a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9_-]+/g, // E-mail
+	/https?:\/\/[^\s]+/g, // URL
+	/\/[a-zA-Z0-9._\-/]+\.[a-zA-Z0-9]+/g, // Пути к файлам
+];
 
-    function applyRules(text: string): string {
-      let value = text;
-      for (const [pattern, replacement] of rules) {
-        value = value.replace(pattern, replacement);
-      }
-      return value;
-    }
+export function remarkTypography(options: { locale?: 'ru' | 'en' } = { locale: 'ru' }) {
+	return (tree: Root) => {
+		const locale = options.locale as keyof typeof typographyRules;
+		const rules = [...(typographyRules.common || []), ...(typographyRules[locale] || [])].sort(
+			(a, b) => (a.weight ?? 0) + (b.weight ?? 0)
+		);
 
-    visit(tree, 'paragraph', (node: Parent) => {
-      node.children.forEach((child, i) => {
-        if (child.type !== 'text') return;
+		if (rules.length === 0) return;
 
-        const prev = node.children[i - 1];
-        const next = node.children[i + 1];
+		function applyRules(text: string): string {
+			let value = text;
+			const protectedMatches: string[] = [];
 
-        const prefix = prev ? '\x00' : '';
-        const suffix = next ? '\x00' : '';
+			PROTECTED_PATTERNS.forEach((regex) => {
+				value = value.replace(regex, (match) => {
+					protectedMatches.push(match);
+					return PROTECTION_MARKER;
+				});
+			});
 
-        let value = prefix + (child as Text).value + suffix;
-        value = applyRules(value);
+			for (const item of rules) {
+				if (!item || !item.kind) continue;
 
-        if (prefix) value = value.replace(/^\x00/, '');
-        if (suffix) value = value.replace(/\x00$/, '');
-        (child as Text).value = value;
-      });
-    });
-  };
+				switch (item.kind) {
+					case 'function': {
+						const funcItem = item as FunctionRule;
+						value = funcItem.rule(value, ...(funcItem.args ?? []));
+						break;
+					}
+
+					case 'transform': {
+						const transformItem = item as RegExpTransformRule;
+						value = value.replace(transformItem.rule, (match: string, ...groups: any[]) => {
+							const regexArray = [match, ...groups] as unknown as RegExpExecArray;
+							return transformItem.transform(regexArray);
+						});
+						break;
+					}
+
+					case 'replace': {
+						const replaceItem = item as RegExpReplaceRule;
+						value = value.replace(replaceItem.rule, replaceItem.replacement);
+						break;
+					}
+				}
+			}
+
+			return value.replace(
+				new RegExp(PROTECTION_MARKER, 'g'),
+				() => protectedMatches.shift() || ''
+			);
+		}
+
+		function collectTextNodes(node: Node, nodes: Text[] = []): Text[] {
+			if (node.type === 'text') {
+				nodes.push(node as Text);
+			} else if ('children' in node) {
+				(node.children as Node[]).forEach((child) => collectTextNodes(child, nodes));
+			}
+			return nodes;
+		}
+
+		const isExcluded = (node: any) =>
+			['code', 'fence', 'codeBlock', 'pre', 'inlineCode', 'math'].includes(node.type);
+
+		visit(tree, (node) => {
+			if (!('children' in node) || isExcluded(node)) return;
+
+			const parent = node as Parent;
+			const textNodes = collectTextNodes(parent);
+
+			if (textNodes.length === 0) return;
+
+			const combinedText = textNodes.map((n) => n.value).join(NODE_MARKER);
+			const transformedText = applyRules(combinedText);
+			const segments = transformedText.split(NODE_MARKER);
+
+			textNodes.forEach((node, i) => {
+				if (segments[i] !== undefined) {
+					node.value = segments[i];
+				}
+			});
+		});
+	};
 }
