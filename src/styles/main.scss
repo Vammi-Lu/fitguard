@@ -85,6 +85,41 @@ pre {
   margin: 0;
 }
 
+button {
+  // all: unset;
+  position: relative;
+  min-height: 2rem;
+  background-color: $surface-0;
+  border-radius: 0.25rem;
+  color: $text-primary;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-inline: 0.75rem;
+  font-size: 1rem;
+  border: none;
+  user-select: none;
+
+  &:hover {
+    background-color: $surface-0--hover;
+    cursor: pointer;
+  }
+
+  &:active {
+    background-color: $surface-0--active;
+  }
+}
+
+input {
+  padding: 0.5rem;
+  border: 1px solid grey;
+  border-radius: 0.25rem;
+  font-size: 1rem;
+  margin-left: auto;
+}
+
 .content-view__main {
   display: flex;
   flex-direction: row;
@@ -129,4 +164,72 @@ pre {
 .flex-col {
   display: flex;
   flex-direction: column;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+}
+
+
+.dropdown {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.dropdown-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background-color: $surface-0;
+  color: $text-primary;
+  border: none;
+  border-radius: 0.5rem 0.5rem 0 0;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: bold;
+
+
+  &:hover {
+    background-color: $surface-0--hover;
+  }
+}
+.chevron {
+  transition: transform 0.3s;
+  &.is-open {
+    transform: rotate(180deg);
+  }
+}
+
+.dropdown-content {
+	padding: 1rem;
+  border: 1px solid $surface-0;
+  border-radius: 0 0 0.5rem 0.5rem;
+
+  & table, & tr, & th, & td {
+    border: none;
+  }
+}
+
+.warning-block {
+  background-color: #ffe600dd;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  color: $text-primary;
+  max-width: 85rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }

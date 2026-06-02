@@ -9,9 +9,23 @@ const registrationDate = computed(() => {
 });
 </script>
 
+<style lang="scss">
+.profile {
+  margin-block: 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0,25rem;
+
+  .logout-btn {
+    width: 5rem;
+    margin-top: 1rem;
+  }
+}
+</style>
+
 <template>
-  <section>
-    <h1>Профиль</h1>
+  <div class="profile">
+    <h1>{{ currentUser ? currentUser.displayName : 'Профиль' }}</h1>
 
     <p v-if="!currentUser">
       Пользователь не авторизован.
@@ -38,9 +52,9 @@ const registrationDate = computed(() => {
         {{ registrationDate }}
       </p>
 
-      <button @click="logout">
+      <button @click="logout" class="logout-btn" type="button">
         Выйти
       </button>
     </template>
-  </section>
+  </div>
 </template>

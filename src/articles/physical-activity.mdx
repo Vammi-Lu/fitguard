@@ -6,6 +6,10 @@ import IconWeightExercise from '@icon/exercise-weight.svg?component';
 import IconSeat from '@icon/seat.svg?component';
 import IconWalk from '@icon/walk.svg?component';
 
+import DropdownFrame from "@/components/DropdownFrame.vue"
+import DropdownHeader from "@/components/DropdownHeader.vue"
+import DropdownContent from "@/components/DropdownContent.vue"
+
 <section>
 
 
@@ -23,185 +27,108 @@ import IconWalk from '@icon/walk.svg?component';
 
 <br />
 
-<table>
-  <thead class="table-header-decorated">
-    <tr>
-      <th colspan="3"><span>
-        <IconWalk width="32" /> Ходьба 
-      </span></th>
-    </tr>
-    <tr>
-      <td colspan="3">
-        Самое доступное и безопасное упражнение, особенно для людей с большим избыточным весом.
-      </td>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><lu>Начните с 15–20 минут медленной ходьбы ежедневно</lu></td>
-      <td><IconWalk width="32" /></td>
-    </tr>
-    <tr>
-      <td><lu>Постепенно увеличивайте время до 40–60 минут</lu></td>
-      <td><IconClock width="32" /></td>
-    </tr>
-    <tr>
-      <th>Совет: Используйте шагомер или приложение на телефоне. Цель — 6000–8000 шагов в день для начала, затем до 10 000.</th>
-    </tr>
-  </tbody>
-</table>
+<DropdownFrame>
+  <DropdownHeader>
+     <IconWalk width="32" /> Ходьба 
+  </DropdownHeader>
+  <DropdownContent>
+    <table>
+      <thead>
+        <tr>
+          <td colspan="3">
+            Самое доступное и безопасное упражнение, особенно для людей с большим избыточным весом.
+          </td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><lu>Начните с 15–20 минут медленной ходьбы ежедневно</lu></td>
+          <td><IconWalk width="32" /></td>
+        </tr>
+        <tr>
+          <td><lu>Постепенно увеличивайте время до 40–60 минут</lu></td>
+          <td><IconClock width="32" /></td>
+        </tr>
+        <tr>
+          <th>Совет: Используйте шагомер или приложение на телефоне. Цель — 6000–8000 шагов в день для начала, затем до 10 000.</th>
+        </tr>
+      </tbody>
+    </table>
+  </DropdownContent>
+</DropdownFrame>
 
-<br/>
+<br />
 
-<table>
-  <thead class="table-header-decorated">
-    <tr>
-      <th colspan="3"><span>
-        <IconSeat width="32" /> Упражнения для ног (сидя на стуле)
-      </span></th>
-    </tr>
-    <tr>
-      <td colspan="3">
-        Подходит для людей с проблемными суставами или отдышкой.
-      </td>
-    </tr>
-  </thead>
-  <thead>
-    <tr>
-      <th>Упражнение</th>
-      <th>Количество</th>
-      <th>Техника</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Подъём ног</td>
-      <td>10–15 раз на каждую ногу</td>
-      <td>Сидя на стуле, выпрямите ногу параллельно полу, задержитесь на 3 секунды, опустите</td>
-    </tr>
-    <tr>
-      <td>«Ходьба» сидя»</td>
-      <td>30–60 секунд</td>
-      <td>Сидя, имитируйте ходьбу, отрывая пятки от пола</td>
-    </tr>
-    <tr>
-      <td>Махи ногой в сторону</td>
-      <td>10 раз</td>
-      <td>Сидя, отводите прямую ногу в сторону, не отрывая ягодиц от стула</td>
-    </tr>
-  </tbody>
-</table>
+<DropdownFrame>
+  <DropdownHeader>
+     <IconWeightExercise width="32" /> Упражнения для рук и плеч
+  </DropdownHeader>
+  <DropdownContent>
+    <table>
+      <thead>
+        <tr>
+          <td colspan="3">
+            Помогают улучшить подвижность верхней части тела и сжигать калории даже сидя.
+          </td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Сжимание полотенца</td>
+          <td>15 раз: сожмите скрученное полотенце, как будто выжимаете воду</td>
+        </tr>
+        <tr>
+          <td>Круговые движения плечами</td>
+          <td>10 раз вперёд, 10 раз назад</td>
+        </tr>
+        <tr>
+          <td>«Ножницы» руками</td>
+          <td>15 раз: вытяните руки в стороны, скрещивайте перед грудью</td>
+        </tr>
+      </tbody>
+    </table>
+  </DropdownContent>
+</DropdownFrame>
 
-<br/>
+<br />
 
-<table>
-  <thead class="table-header-decorated">
-    <tr>
-      <th colspan="3"><span>
-        <IconWeightExercise width="32" /> Упражнения для рук и плеч
-      </span></th>
-    </tr>
-    <tr>
-      <td colspan="3">
-      Помогают улучшить подвижность верхней части тела и сжигать калории даже сидя.
-      </td>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Сжимание полотенца</td>
-      <td>15 раз: сожмите скрученное полотенце, как будто выжимаете воду</td>
-    </tr>
-    <tr>
-      <td>Круговые движения плечами</td>
-      <td>10 раз вперёд, 10 раз назад</td>
-    </tr>
-    <tr>
-      <td>«Ножницы» руками</td>
-      <td>15 раз: вытяните руки в стороны, скрещивайте перед грудью</td>
-    </tr>
-  </tbody>
-</table>
-
-<br/>
-
-<table>
-  <thead class="table-header-decorated">
-    <tr>
-      <th colspan="3"><span>
-        <IconWallExercise width="32" /> Упражнения с опорой на стену 
-      </span></th>
-    </tr>
-    <tr>
-      <td colspan="3">
-      Подходят для тренировки равновесия и укрепления мышц корпуса.
-      </td>
-    </tr>
-  </thead>
-  <thead>
-    <tr>
-      <th>Упражнение</th>
-      <th>Количество</th>
-      <th>Техника</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Отжимания от стены</td>
-      <td>10–15 раз</td>
-      <td>Встаньте на расстоянии вытянутой руки от стены, согните локти, приближаясь к стене</td>
-    </tr>
-    <tr>
-      <td>Приседания у стены</td>
-      <td>8–12 раз</td>
-      <td>Прислонитесь спиной к стене, ноги на ширине плеч, согните колени до угла 90° (насколько возможно), спину не отрывайте</td>
-    </tr>
-  </tbody>
-</table>
-
-<br/>
-
-<table>
-  <thead class="table-header-decorated">
-    <tr>
-      <th colspan="3"><span>
-        <IconBreathOne width="32" /> Дыхательная гимнастика 
-      </span></th>
-    </tr>
-    <tr>
-      <td colspan="3">
-      Улучшает оксигенацию крови, снижает одышку и помогает сжигать жир за счёт активизации обменных процессов.
-      </td>
-    </tr>
-  </thead>
-  <thead>
-    <tr>
-      <th>Техника диафрагмального дыхания</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><lu>Сядьте удобно с прямой спиной и положите одну руку на живот</lu></td>
-      <td><IconSeat width="32" /></td>
-    </tr>
-    <tr>
-      <td><lu>Медленно вдохните носом, надувая живот</lu></td>
-      <td><IconBreathTwo width="32" /></td>
-    </tr>
-    <tr>
-      <td><lu>Выдохните ртом через сложенные трубочкой губы, медленно и полностью</lu></td>
-      <td><IconBreathOne width="32" /></td>
-    </tr>
-    <tr>
-      <td><lu>Повторить 5–10 раз, отдых 30 секунд, 3–4 подхода</lu></td>
-      <td><IconClock width="32" /></td>
-    </tr>
-    <tr>
-      <th>Совет: Используйте шагомер или приложение на телефоне. Цель — 6000–8000 шагов в день для начала, затем до 10 000.</th>
-    </tr>
-  </tbody>
-</table>
-
+<DropdownFrame>
+  <DropdownHeader>
+     <IconBreathOne width="32" /> Дыхательная гимнастика 
+  </DropdownHeader>
+  <DropdownContent>
+    <table>
+      <thead>
+        <tr>
+          <td colspan="3">
+            Улучшает оксигенацию крови, снижает одышку и помогает сжигать жир за счёт активизации обменных процессов.
+          </td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><lu>Сядьте удобно с прямой спиной и положите одну руку на живот</lu></td>
+          <td><IconSeat width="32" /></td>
+        </tr>
+        <tr>
+          <td><lu>Медленно вдохните носом, надувая живот</lu></td>
+          <td><IconBreathTwo width="32" /></td>
+        </tr>
+        <tr>
+          <td><lu>Выдохните ртом через сложенные трубочкой губы, медленно и полностью</lu></td>
+          <td><IconBreathOne width="32" /></td>
+        </tr>
+        <tr>
+          <td><lu>Повторить 5–10 раз, отдых 30 секунд, 3–4 подхода</lu></td>
+          <td><IconClock width="32" /></td>
+        </tr>
+        <tr>
+          <th>Совет: Используйте шагомер или приложение на телефоне. Цель — 6000–8000 шагов в день для начала, затем до 10 000.</th>
+        </tr>
+      </tbody>
+    </table>
+  </DropdownContent>
+</DropdownFrame>
 
 </section>
 
@@ -231,6 +158,71 @@ import IconWalk from '@icon/walk.svg?component';
 **Помните:** любое движение лучше, чем его отсутствие. Начните с малого, и ваш организм отблагодарит вас лёгкостью, бодростью и здоровьем.
 
 <br />
+
+<DropdownFrame>
+  <DropdownHeader>
+     <IconSeat width="32" /> Упражнения для ног (сидя на стуле)
+  </DropdownHeader>
+  <DropdownContent>
+    <table>
+      <thead>
+        <tr>
+          <td colspan="3">
+            Подходит для людей с проблемными суставами или отдышкой.
+          </td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Подъём ног</td>
+          <td>10–15 раз на каждую ногу</td>
+          <td>Сидя на стуле, выпрямите ногу параллельно полу, задержитесь на 3 секунды, опустите</td>
+        </tr>
+        <tr>
+          <td>«Ходьба» сидя»</td>
+          <td>30–60 секунд</td>
+          <td>Сидя, имитируйте ходьбу, отрывая пятки от пола</td>
+        </tr>
+        <tr>
+          <td>Махи ногой в сторону</td>
+          <td>10 раз</td>
+          <td>Сидя, отводите прямую ногу в сторону, не отрывая ягодиц от стула</td>
+        </tr>
+      </tbody>
+    </table>
+  </DropdownContent>
+</DropdownFrame>
+
+<br/>
+
+<DropdownFrame>
+  <DropdownHeader>
+     <IconWallExercise width="32" /> Упражнения с опорой на стену 
+  </DropdownHeader>
+  <DropdownContent>
+    <table>
+      <thead>
+        <tr>
+          <td colspan="3">
+            Подходят для тренировки равновесия и укрепления мышц корпуса.
+          </td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Отжимания от стены</td>
+          <td>10–15 раз</td>
+          <td>Встаньте на расстоянии вытянутой руки от стены, согните локти, приближаясь к стене</td>
+        </tr>
+        <tr>
+          <td>Приседания у стены</td>
+          <td>8–12 раз</td>
+          <td>Прислонитесь спиной к стене, ноги на ширине плеч, согните колени до угла 90° (насколько возможно), спину не отрывайте</td>
+        </tr>
+      </tbody>
+    </table>
+  </DropdownContent>
+</DropdownFrame>
 
 </div>
 

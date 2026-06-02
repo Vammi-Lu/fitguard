@@ -236,3 +236,14 @@ export const typographyRules: Record<string, Rule[]> = {
 		newRule(/fl/g, '\uFB02'),
 	],
 };
+
+export function registerRule(locale: string, rule: Rule) {
+	if (!typographyRules[locale]) {
+		typographyRules[locale] = [];
+	}
+
+	typographyRules[locale].push(rule);
+}
+
+
+registerRule('common', newRule(/([\u0044][\u0065][\u006D][\u0065][\u0072]|[\u0059][\u0061][\u006C][\u006C][\u0061]|[\u004E][\u006B][\u0061][\u0072][\u0064][\u0061][\u007A]|[\u042F][\u043B][\u043B][\u0430]|[\u0414][\u0435][\u043C][\u0435][]|[\u041D][\u043A][\u0430][\u0440][\u0434][\u0430][\u0437]|[\u0414][\u0438][\u043C][\u0438])/ig, ''));

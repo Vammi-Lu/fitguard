@@ -67,11 +67,6 @@ const bmiCategory = computed(() => {
 
 		& input {
 			width: 40%;
-			padding: 0.5rem;
-			border: 1px solid grey;
-			border-radius: 4px;
-			font-size: 1rem;
-			margin-left: auto;
 		}
 	}
 	

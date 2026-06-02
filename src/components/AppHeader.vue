@@ -61,7 +61,7 @@ const getPageLabel = (key: string) => {
           <template v-if="page.view">
             <a
               class="header-nav__link"
-              :href="`${baseUrl}/#${page.path}`"
+              :href="`${baseUrl}#${page.path}`"
               @click.prevent="switchPage(key)"
             >
               {{ getPageLabel(key) }}
@@ -80,7 +80,7 @@ const getPageLabel = (key: string) => {
               >
                 <a
                   class="header-nav__sublink"
-                  :href="`${baseUrl}/#${pages[child].path}`"
+                  :href="`${baseUrl}#${pages[child].path}`"
                   @click.prevent="switchPage(child)"
                 >
                   {{ pages[child].label }}

@@ -99,63 +99,27 @@ async function handleSubmit() {
 }
 </script>
 
+<style lang="scss">
+.login-form {
+  margin-block: 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+}
+
+</style>
+
 <template>
-  <form @submit.prevent="handleSubmit">
+  <form @submit.prevent="handleSubmit" class="login-form">
     <h2>
       {{ isLoginMode ? 'Вход' : 'Регистрация' }}
     </h2>
 
-    <div>
-      <label for="login">
-        {{ isLoginMode ? 'Логин или Email' : 'Логин' }}
-      </label>
-
-      <input
-        id="login"
-        v-model="login"
-        type="text"
-        required
-      />
-    </div>
-
-    <div v-if="!isLoginMode">
-      <label for="email">
-        Email
-      </label>
-
-      <input
-        id="email"
-        v-model="email"
-        type="email"
-        required
-      />
-    </div>
-
-    <div v-if="!isLoginMode">
-      <label for="displayName">
-        Отображаемое имя
-      </label>
-
-      <input
-        id="displayName"
-        v-model="displayName"
-        type="text"
-        required
-      />
-    </div>
-
-    <div>
-      <label for="password">
-        Пароль
-      </label>
-
-      <input
-        id="password"
-        v-model="password"
-        type="password"
-        required
-      />
-    </div>
+    <input id="login" v-model="login" type="text" required :placeholder="isLoginMode ? 'Логин или Email' : 'Логин'"/>
+    <input v-if="!isLoginMode" id="email"v-model="email"type="email" required placeholder="Email"/>
+    <input v-if="!isLoginMode" id="displayName"v-model="displayName"type="text"required placeholder="Отображаемое имя"/>
+    <input id="password"v-model="password" type="password" required placeholder="Пароль"/>
 
     <p v-if="error">
       {{ error }}
