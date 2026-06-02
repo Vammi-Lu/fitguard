@@ -46,7 +46,7 @@ const bmiCategory = computed(() => {
 	border-radius: 8px;
 	padding: 1.5rem;
 	color: $text-primary;
-  margin-block: auto 0;
+  margin-block: 4.5rem 8rem;
 
 	&__header {
 		width: 100%;

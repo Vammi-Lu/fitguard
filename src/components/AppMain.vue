@@ -7,6 +7,11 @@
   padding-inline: 8rem;
   padding-block: 2.5rem 5rem;
 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+
   background-color: $accent-1;
   border-radius: 0.75rem 0.75rem 0 0;
 

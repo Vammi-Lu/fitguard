@@ -100,6 +100,11 @@ async function handleSubmit() {
 </script>
 
 <style lang="scss">
+.login-form-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
 .login-form {
   margin-block: 5rem;
   display: flex;
@@ -111,6 +116,7 @@ async function handleSubmit() {
 </style>
 
 <template>
+  <div class="login-form-wrapper">
   <form @submit.prevent="handleSubmit" class="login-form">
     <h2>
       {{ isLoginMode ? 'Вход' : 'Регистрация' }}
@@ -147,4 +153,5 @@ async function handleSubmit() {
       }}
     </button>
   </form>
+  </div>
 </template>
