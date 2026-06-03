@@ -30,10 +30,7 @@ const visiblePages = computed(() => {
 });
 
 const getPageLabel = (key: string) => {
-  if (
-    key === 'profile' &&
-    currentUser.value?.displayName?.trim()
-  ) {
+  if (key === 'profile' && currentUser.value?.displayName?.trim()) {
     return currentUser.value.displayName;
   }
 
@@ -44,7 +41,7 @@ const getPageLabel = (key: string) => {
 
 <template>
   <header class="header">
-    <a class="header-title-wrapper" href="/">
+    <a class="header-title-wrapper" :href="`${baseUrl}`">
       <Favicon width="55" />
       <h1 class="header-title__text">Профилактика ожирения</h1>
     </a>
