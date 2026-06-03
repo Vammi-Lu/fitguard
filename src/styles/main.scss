@@ -185,6 +185,10 @@ input {
   justify-content: flex-start;
 }
 
+.flex-1 {
+  flex: 1;
+}
+
 .flex-col {
   display: flex;
   flex-direction: column;
