@@ -1,5 +1,12 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, ref, watchEffect, type Component, type DefineComponent } from 'vue';
+import {
+  computed,
+  defineAsyncComponent,
+  ref,
+  watchEffect,
+  type Component,
+  type DefineComponent,
+} from 'vue';
 
 const props = defineProps<{
   articleData?: () => Promise<{ default: DefineComponent; frontmatter: Record<string, unknown> }>;
