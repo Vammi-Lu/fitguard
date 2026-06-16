@@ -1,0 +1,6 @@
+import{t as e}from"./jsx-runtime-BoFzDMXe.js";var t=void 0;function n(t){let n={h2:`h2`,p:`p`,...t.components};return e(`section`,{class:`flex-col flex-1`,children:e(`section`,{class:`section-block flex-col`,children:[e(`div`,{class:`flex-col flex-center`,children:e(`img`,{src:`images/doctor_cool_bro.png`,width:`200`,style:`margin-top: 0rem`})}),e(`div`,{class:`common-content`,children:[e(n.h2,{children:`О\xA0нас`}),e(`br`,{}),e(n.p,{children:`Мы являемся дружелюбной организацией, заботящейся о\xA0Вашем здоровье. Данный сайт\xA0выполняет
+несколько различных и, до\xA0необычного скромных функций, призванных помочь Вам и\xA0обеспечить
+комфортные условия для\xA0избавления от\xA0лишнего веса. Вы находитесь на\xA0главной странице сайта и, как
+Вы уже посмели заметить, тут\xA0же находится калькулятор для\xA0расчёта ИМТ (индекса массы тела).
+Взглянув выше Вы сможете заметить разделы повествующие о\xA0таком заболевании как\xA0ожирение,
+рекомендации по\xA0питанию и\xA0по\xA0физической нагрузке как для\xA0людей желающих поддержать свою форму в\xA0нормальном состоянии, так и\xA0для\xA0тех, кто страдает\xA0ожирением.`})]})]})})}function r(t={}){let{wrapper:r}=t.components||{};return r?e(r,{...t,children:e(n,{...t})}):n(t)}export{r as default,t as frontmatter};
