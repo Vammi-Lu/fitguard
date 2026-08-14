@@ -1,3 +1,4 @@
+import { isMobile } from '@/constants';
 import { computed, defineAsyncComponent, ref, type Component, type DefineComponent } from 'vue';
 
 interface Page {
@@ -18,7 +19,8 @@ const pagesBase = {
     label: 'Главная',
     view: defineAsyncComponent(() => import('@/views/ContentView.vue')),
     viewProps: {
-      articleData: () => import('@/articles/about.mdx'),
+      articleData: () =>
+        isMobile ? import(`@/articles/mobile/about.mdx`) : import(`@/articles/about.mdx`),
     },
   },
   info: {
@@ -26,7 +28,10 @@ const pagesBase = {
     label: 'Информация',
     view: defineAsyncComponent(() => import('@/views/ContentView.vue')),
     viewProps: {
-      articleData: () => import('@/articles/information.mdx'),
+      articleData: () =>
+        isMobile
+          ? import('@/articles/mobile/information.mdx')
+          : import('@/articles/information.mdx'),
     },
   },
   prevention: {
@@ -54,7 +59,10 @@ const pagesBase = {
     label: 'Калькулятор ИМТ',
     view: defineAsyncComponent(() => import('@/views/ContentView.vue')),
     viewProps: {
-      articleData: () => import('@/articles/bmi-calculator.mdx'),
+      articleData: () =>
+        isMobile
+          ? import('@/articles/mobile/bmi-calculator.mdx')
+          : import('@/articles/bmi-calculator.mdx'),
     },
   },
   profile: {
@@ -107,4 +115,3 @@ export const switchPage = (pageName: PageName) => {
   activePageName.value = pageName;
   window.location.hash = `#${pages[pageName].path}`;
 };
-
