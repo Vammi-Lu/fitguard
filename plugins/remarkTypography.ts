@@ -1,3 +1,6 @@
+// SPDX-CopyrightText: © 2026 Yalla Nakrdaz
+// SPDX-Identifier: MIT
+
 import { visit } from 'unist-util-visit';
 import { typographyRules } from './typographyRules';
 import type { Root, Text, Parent, Node } from 'mdast';

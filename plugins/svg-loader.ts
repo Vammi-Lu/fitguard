@@ -1,3 +1,6 @@
+// SPDX-CopyrightText: © 2026 Yalla Nakrdaz
+// SPDX-Identifier: MIT
+
 import svgLoader from 'vite-svg-loader';
 import { smartReplaceColorsPlugin } from './svgo/smart-replace-colors';
 

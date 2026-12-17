@@ -1,3 +1,6 @@
+// SPDX-CopyrightText: © 2026 Yalla Nakrdaz
+// SPDX-Identifier: MIT
+
 // Символы
 const E = {
 	emdash: '\u2014',

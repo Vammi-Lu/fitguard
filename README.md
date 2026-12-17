@@ -1,42 +1,110 @@
-# fitguard
+<!-- 🤍🤍🤍 -->
+# 🪷 Fitguard
 
-This template should help get you started developing with Vue 3 in Vite.
+Учебный проект \[веб-ресурс\], посвящённый теме профилактики ожирения.
+Использует технологии [Vue&nbsp;3](https://vuejs.org), [Vite](https://vite.dev),
+[MDX](https://mdxjs.com), [SCSS](https://sass-lang.com),
+[GitHub Pages](https://docs.github.com/ru/pages/getting-started-with-github-pages/what-is-github-pages).
 
-## Recommended IDE Setup
+- Vue 3 используется для компонентов разметки веб-ресурса.
+- Vite используется для сборки и разработки проекта.
+- MDX представляет непосредственный контент веб-ресурса.
+- SCSS предоставляет расширенные возможности работы с таблицами стилей.
+- GitHub Pages позволяет опубликовать статическую сборку веб-ресурса.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Реализация содержит:
 
-## Recommended Browser Setup
+- Основную тематическую информацию, в том числе:
+  - Этиология данного явления;
+  - Клиническая картина;
+  - Диагностика;
+  - Лечение.
+- Калькулятор ИМТ со сравнительной таблицей;
+- Профилактические сведения:
+  - Рекомендации по физической активности;
+  - Рекомендации по рациональному питанию.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+Проект создан, курировался и поддерживался
+[Vammi-Lu](https://github.com/Vammi-Lu) в 2026-м году в рамках выполнения
+выбранного учебного задания.
 
-## Type Support for `.vue` Imports in TS
+Во время разработки произошло практическое ознакомление с вышеуказанными
+технологиями, а так же практический опыт совместной разработки в режиме
+реального времени с ассистирующим лицом. <!-- Эх... -->
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+© 2026 [Vammi-Lu](https://github.com/Vammi-Lu)
 
-## Customize configuration
+---
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+<table align="center">
+<tr>
+<td>
+<pre>
+　　　　　與　與　城
+　　　　　君　君　郭
+　　　　　同　對　繁
+　　　　　嗜　飲　華
+　　　　　盆　共　市
+　　　　　菜　酌　肆
+　　　　　火　醇　寬
+　　　　　鍋　酒　廣
+　　　　　
+　　　　　
+　　　　　
+　　　　　
+　　　　　
+　　　　　
+</pre>
+</td>
+<td>
+<pre>
+　　　　　　　驕　檀
+　　　　　　　陽　香
+　　　　　　　高　繚
+　　　　　　　懸　繞
+　　　　　　　香　吾
+　　　　　　　煙　等
+　　　　　　　滿　之
+　　　　　　　室　廟
+　　　　　　　　　眾
+　　　　　　　　　人
+　　　　　　　　　周
+　　　　　　　　　遭
+　　　　　　　　　擾
+　　　　　　　　　攘
+</pre>
+</td>
+<td>
+<pre>
+　　　　　　你　妳　清
+　　　　　　是　如　溪
+　　　　　　昔　清　破
+　　　　　　日　風　寂
+　　　　　　的　　　　
+　　　　　　驕　攜　予
+　　　　　　陽　福　我
+　　　　　　　　澤　心
+　　　　　　曾　拂　安
+　　　　　　照　過　　
+　　　　　　我　我　　
+　　　　　　蒼　肩　　
+　　　　　　穹　　　　
+　　　　　　
+</pre>
+</td>
+</table>
 
-## Project Setup
+---
 
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
+<!--
+　　　　　　愛　友　情
+　　　　心　絆　恩　恋　和
+　　　友　愛　心　情　絆　友
+　　和　恩　愛　友　恋　心　情
+　愛　情　絆　友　心　愛　恩　和
+　友　心　恋　愛　絆　情　友　愛
+　　恩　和　友　心　愛　恋　絆
+　　　情　愛　恩　友　心　和
+　　　　恋　絆　愛　友
+　　　　　　心　情
+-->
